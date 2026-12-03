@@ -20,7 +20,6 @@ const Education = () => {
               <p className="school-qualification">{t.schoolCredential}<span>{t.schoolYear}</span></p>
               <p className="school-country">{t.schoolCountry}</p>
               <p className="school-summary">{t.schoolSummary}</p>
-              <div className="school-certificate-placeholder" aria-hidden="true" />
             </article>
           </Reveal>
           <Reveal className="education-panel" delay={0.08}>

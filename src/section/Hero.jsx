@@ -1,11 +1,31 @@
 import { ArrowDown, ArrowDownToLine, ArrowUpRight, Github } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import portrait from "../assets/hero-focus.jpg";
 import { usePortfolioLanguage } from "../context/usePortfolioLanguage";
 
 const Hero = () => {
   const { t } = usePortfolioLanguage();
   const reduceMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const offsetX = useSpring(useTransform(pointerX, [-0.5, 0.5], [-5, 5]), { stiffness: 150, damping: 22 });
+  const offsetY = useSpring(useTransform(pointerY, [-0.5, 0.5], [-5, 5]), { stiffness: 150, damping: 22 });
+  const rotateX = useSpring(useTransform(pointerY, [-0.5, 0.5], [4, -4]), { stiffness: 150, damping: 22 });
+  const rotateY = useSpring(useTransform(pointerX, [-0.5, 0.5], [-4, 4]), { stiffness: 150, damping: 22 });
+
+  const handlePointerMove = (event) => {
+    if (reduceMotion || event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    pointerX.set((event.clientX - bounds.left) / bounds.width - 0.5);
+    pointerY.set((event.clientY - bounds.top) / bounds.height - 0.5);
+  };
+
+  const resetPointer = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
   return (
     <section id="home" className="hero-section">
       <div className="hero-grid page-wrap">
@@ -21,7 +41,15 @@ const Hero = () => {
           </div>
           <a className="hero-github" href="https://github.com/wadhass" target="_blank" rel="noopener noreferrer"><Github aria-hidden="true" /> {t.github} <ArrowUpRight aria-hidden="true" /></a>
         </motion.div>
-        <motion.div className="hero-portrait-wrap" initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.12, ease: "easeOut" }}>
+        <motion.div
+          className="hero-portrait-wrap"
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.12, ease: "easeOut" }}
+          style={{ x: offsetX, y: offsetY, rotateX, rotateY, transformPerspective: 900 }}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={resetPointer}
+        >
           <div className="portrait-frame"><img src={portrait} alt="Ahmed Hassan, Full-Stack Developer" /></div>
           <span className="portrait-caption">Ahmed Hassan <span>·</span> Developer</span>
           <span className="portrait-index" aria-hidden="true">01 / 05</span>

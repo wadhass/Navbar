@@ -12,7 +12,7 @@ import { usePortfolioLanguage } from "../context/usePortfolioLanguage";
 const projects = [
   {
     title: "Basha Ecommerce",
-    descriptionKey: "bookmark",
+    descriptionKey: "basha",
     imageUrl: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=80",
     technologies: ["React", "Node.js", "MongoDB", "Stripe"],
     liveUrl: "https://bashs-ecommerce-frontend.vercel.app/",
